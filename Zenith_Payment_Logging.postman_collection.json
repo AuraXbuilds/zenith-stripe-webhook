@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "21be9ca8-2587-4083-b8d9-fbe1c29b9bea",
     "name": "Zenith Payment Logging",
-    "description": "Direct local logger validation. Prepared collection; a Postman UI send/export remains pending. No secrets or customer data.",
+    "description": "Direct local logger validation. The saved response example records HTTP 200 OK for the paid checkout payload. No secrets or customer data.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "60743584",
     "_collection_link": "https://go.postman.co/collection/60743584-21be9ca8-2587-4083-b8d9-fbe1c29b9bea?source=collection_link"

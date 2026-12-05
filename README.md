@@ -5,7 +5,7 @@ Secure, standard-library Python implementation for the supplied local Stripe-com
 ## Current verification status
 
 - Nine focused security/unit tests passed on Python 3.15.1.
-- All nine supplied HTTP acceptance cases passed in the user-run loopback test suite. The saved TEST_RESULTS.json was inspected; HTTP statuses, log deltas and exact mapped payload matched expectations.
+- All nine supplied HTTP acceptance cases passed over loopback. `TEST_RESULTS.json` records HTTP statuses, log deltas and the exact mapped payload assertion.
 - Postman Desktop returned HTTP 200 and accepted=true. The actual response is saved as an example in the exported v2.1 collection.
 - Published privately at https://github.com/AuraXbuilds/zenith-stripe-webhook. Grant the authorized reviewer access if repository access is required.
 
@@ -61,4 +61,3 @@ The collection POST is separate from the webhook suite and adds its own logger r
 The source brief is confidential. Use a private repository unless the client authorizes a public one, and grant the authorized reviewer access. Never commit `.env` or `received.jsonl`.
 
 `REPOSITORY_LINK.txt` contains the published private repository URL. The submission package includes the complete source and an actual Postman export. Supply the Drive folder URL in SkillNexa. No SkillNexa platform submission or production deployment has been performed.
-

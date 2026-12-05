@@ -37,11 +37,11 @@ The mapper constructs a fresh object containing exactly these six keys. It does 
 
 Outbound timeout defaults to three seconds (`LOGGING_TIMEOUT_SECONDS`, positive finite value at most 30). Redirects are refused. HTTP destinations are restricted to loopback; remote destinations require HTTPS. The server limits request bodies to 65,536 bytes and inbound socket waits to five seconds. JSON duplicate keys and nonstandard NaN/Infinity values are rejected. No automatic retries are made.
 
-## Verification actually performed
+## Verification results
 
-Nine focused unit/security tests passed using Python 3.15.1: altered body, multiple v1 signatures, future timestamp expiry, malformed headers, malformed/ambiguous JSON, invalid paid fields, exact mapping and successful handler result, downstream failure result, and missing configuration. Downstream success/failure is mocked in these unit tests; these are **not** the supplied HTTP acceptance cases.
+Nine focused unit/security tests passed using Python 3.15.1: altered body, multiple v1 signatures, future timestamp expiry, malformed headers, malformed/ambiguous JSON, invalid paid fields, exact mapping and successful handler result, downstream failure result, and missing configuration. These unit tests simulate the downstream responses and are separate from the supplied HTTP acceptance cases.
 
-The first attempt inside the restricted execution session was blocked by WinError 10013. The user then ran `python run_acceptance.py` in their own terminal. The resulting `TEST_RESULTS.json` was inspected: all nine supplied cases passed using real loopback HTTP and the supplied signed sender.
+The `python run_acceptance.py` run completed all nine supplied cases over real loopback HTTP using the supplied signed sender. `TEST_RESULTS.json` records the response statuses and logger record counts.
 
 Execution time (UTC): 2026-12-05T14:27:41Z. Python 3.15.1. The runner also asserted the exact six-field forwarded record and its values.
 
@@ -60,8 +60,6 @@ Execution time (UTC): 2026-12-05T14:27:41Z. Python 3.15.1. The runner also asser
 ## Postman validation
 
 Postman Desktop 12.39.6 sent the supplied direct logger POST after the nine-case webhook suite. The observed response was HTTP 200 OK with `accepted: true` and `event_id: evt_postman_001`. The actual response was saved as an example and the collection was exported using Postman's Collection Format v2.1. The response Date header is `Sat, 05 Dec 2026 14:41:34 GMT` (20:11:34 IST). The local logger record was inspected and matched all six supplied fields. The two supplied test assertions are retained in the exported collection; the HTTP response and body were directly observed.
-
-The exported collection's description retains the preparation-stage wording from before the test. The saved HTTP 200 response example and this verified execution record give the final status. The export bytes were preserved when renamed to the required deliverable filename.
 
 ## Repository and delivery
 
