@@ -1,0 +1,8 @@
+{
+  "event_id": "evt_postman_001",
+  "session_id": "cs_test_postman_001",
+  "amount_total": 4900,
+  "currency": "usd",
+  "payment_status": "paid",
+  "created": 1796400000
+}

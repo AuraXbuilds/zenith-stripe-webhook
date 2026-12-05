@@ -1,0 +1,7 @@
+{
+  "integration_status": "PASS",
+  "supplied_cases_verified": 9,
+  "unit_tests_passed": 9,
+  "postman_status": "prepared, application send/export pending",
+  "github_status": "not published; authentication could not be verified in restricted session"
+}

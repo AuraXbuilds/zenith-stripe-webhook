@@ -1,0 +1,108 @@
+{
+  "executed_at_utc": "2026-12-05T14:27:41Z",
+  "python": "3.15.1 (tags/v3.15.1:c37e74c, Oct 21 2026, 06:24:08) [MSC v.1951 64 bit (AMD64)]",
+  "transport": "real loopback HTTP; supplied signed sender",
+  "results": [
+    {
+      "id": "01",
+      "description": "Paid checkout",
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_log_delta": 1,
+      "actual_log_delta": 1,
+      "log_before": 0,
+      "log_after": 1,
+      "pass": true
+    },
+    {
+      "id": "02",
+      "description": "Invalid signature",
+      "expected_status": 400,
+      "actual_status": 400,
+      "expected_log_delta": 0,
+      "actual_log_delta": 0,
+      "log_before": 1,
+      "log_after": 1,
+      "pass": true
+    },
+    {
+      "id": "03",
+      "description": "Missing signature",
+      "expected_status": 400,
+      "actual_status": 400,
+      "expected_log_delta": 0,
+      "actual_log_delta": 0,
+      "log_before": 1,
+      "log_after": 1,
+      "pass": true
+    },
+    {
+      "id": "04",
+      "description": "Expired timestamp",
+      "expected_status": 400,
+      "actual_status": 400,
+      "expected_log_delta": 0,
+      "actual_log_delta": 0,
+      "log_before": 1,
+      "log_after": 1,
+      "pass": true
+    },
+    {
+      "id": "05",
+      "description": "Signed malformed JSON",
+      "expected_status": 400,
+      "actual_status": 400,
+      "expected_log_delta": 0,
+      "actual_log_delta": 0,
+      "log_before": 1,
+      "log_after": 1,
+      "pass": true
+    },
+    {
+      "id": "06",
+      "description": "Unrelated event",
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_log_delta": 0,
+      "actual_log_delta": 0,
+      "log_before": 1,
+      "log_after": 1,
+      "pass": true
+    },
+    {
+      "id": "07",
+      "description": "Unpaid checkout",
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_log_delta": 0,
+      "actual_log_delta": 0,
+      "log_before": 1,
+      "log_after": 1,
+      "pass": true
+    },
+    {
+      "id": "08",
+      "description": "Missing required amount",
+      "expected_status": 400,
+      "actual_status": 400,
+      "expected_log_delta": 0,
+      "actual_log_delta": 0,
+      "log_before": 1,
+      "log_after": 1,
+      "pass": true
+    },
+    {
+      "id": "09",
+      "description": "Logging service unavailable",
+      "expected_status": 502,
+      "actual_status": 502,
+      "expected_log_delta": 0,
+      "actual_log_delta": 0,
+      "log_before": 1,
+      "log_after": 1,
+      "pass": true
+    }
+  ],
+  "payload_assertion": "PASS: exact six-field record, correct values",
+  "all_passed": true
+}

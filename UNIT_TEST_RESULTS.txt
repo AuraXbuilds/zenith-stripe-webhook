@@ -1,0 +1,14 @@
+test_body_tamper (test_security.SecurityTests.test_body_tamper) ... ok
+test_downstream_failure (test_security.SecurityTests.test_downstream_failure) ... ok
+test_exact_mapping_and_success (test_security.SecurityTests.test_exact_mapping_and_success) ... ok
+test_future_expired (test_security.SecurityTests.test_future_expired) ... ok
+test_invalid_paid_fields (test_security.SecurityTests.test_invalid_paid_fields) ... ok
+test_json_rejections (test_security.SecurityTests.test_json_rejections) ... ok
+test_malformed_headers (test_security.SecurityTests.test_malformed_headers) ... ok
+test_missing_configuration (test_security.SecurityTests.test_missing_configuration) ... ok
+test_multiple_v1 (test_security.SecurityTests.test_multiple_v1) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.013s
+
+OK

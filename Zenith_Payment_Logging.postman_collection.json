@@ -1,0 +1,61 @@
+{
+  "info": {
+    "name": "Zenith Payment Logging",
+    "description": "Direct local logger validation. Prepared collection; a Postman UI send/export remains pending. No secrets or customer data.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "logging_base_url",
+      "value": "http://127.0.0.1:9001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Log a paid checkout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"evt_postman_001\",\n  \"session_id\": \"cs_test_postman_001\",\n  \"amount_total\": 4900,\n  \"currency\": \"usd\",\n  \"payment_status\": \"paid\",\n  \"created\": 1796400000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{logging_base_url}}/internal/payments",
+          "host": [
+            "{{logging_base_url}}"
+          ],
+          "path": [
+            "internal",
+            "payments"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Accepted payment\", () => { const body = pm.response.json(); pm.expect(body.accepted).to.eql(true); pm.expect(body.event_id).to.eql(\"evt_postman_001\"); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

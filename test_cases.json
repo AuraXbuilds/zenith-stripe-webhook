@@ -1,0 +1,74 @@
+[
+  {
+    "id": "01",
+    "description": "Paid checkout",
+    "expected_status": 200,
+    "expected_log_delta": 1,
+    "signature_mode": "valid",
+    "body": "{\"id\":\"evt_local_01\",\"type\":\"checkout.session.completed\",\"created\":1796400000,\"data\":{\"object\":{\"id\":\"cs_test_01\",\"object\":\"checkout.session\",\"amount_total\":4900,\"currency\":\"usd\",\"payment_status\":\"paid\"}}}"
+  },
+  {
+    "id": "02",
+    "description": "Invalid signature",
+    "expected_status": 400,
+    "expected_log_delta": 0,
+    "signature_mode": "invalid",
+    "body": "{\"id\":\"evt_local_02\",\"type\":\"checkout.session.completed\",\"created\":1796400000,\"data\":{\"object\":{\"id\":\"cs_test_02\",\"object\":\"checkout.session\",\"amount_total\":4900,\"currency\":\"usd\",\"payment_status\":\"paid\"}}}"
+  },
+  {
+    "id": "03",
+    "description": "Missing signature",
+    "expected_status": 400,
+    "expected_log_delta": 0,
+    "signature_mode": "missing",
+    "body": "{\"id\":\"evt_local_03\",\"type\":\"checkout.session.completed\",\"created\":1796400000,\"data\":{\"object\":{\"id\":\"cs_test_03\",\"object\":\"checkout.session\",\"amount_total\":4900,\"currency\":\"usd\",\"payment_status\":\"paid\"}}}"
+  },
+  {
+    "id": "04",
+    "description": "Expired timestamp",
+    "expected_status": 400,
+    "expected_log_delta": 0,
+    "signature_mode": "expired",
+    "body": "{\"id\":\"evt_local_04\",\"type\":\"checkout.session.completed\",\"created\":1796400000,\"data\":{\"object\":{\"id\":\"cs_test_04\",\"object\":\"checkout.session\",\"amount_total\":4900,\"currency\":\"usd\",\"payment_status\":\"paid\"}}}"
+  },
+  {
+    "id": "05",
+    "description": "Signed malformed JSON",
+    "expected_status": 400,
+    "expected_log_delta": 0,
+    "signature_mode": "malformed",
+    "body": "{\"id\":"
+  },
+  {
+    "id": "06",
+    "description": "Unrelated event",
+    "expected_status": 200,
+    "expected_log_delta": 0,
+    "signature_mode": "valid",
+    "body": "{\"id\":\"evt_local_06\",\"type\":\"payment_intent.succeeded\",\"created\":1796400000,\"data\":{\"object\":{\"id\":\"cs_test_06\",\"object\":\"checkout.session\",\"amount_total\":4900,\"currency\":\"usd\",\"payment_status\":\"paid\"}}}"
+  },
+  {
+    "id": "07",
+    "description": "Unpaid checkout",
+    "expected_status": 200,
+    "expected_log_delta": 0,
+    "signature_mode": "valid",
+    "body": "{\"id\":\"evt_local_07\",\"type\":\"checkout.session.completed\",\"created\":1796400000,\"data\":{\"object\":{\"id\":\"cs_test_07\",\"object\":\"checkout.session\",\"amount_total\":4900,\"currency\":\"usd\",\"payment_status\":\"unpaid\"}}}"
+  },
+  {
+    "id": "08",
+    "description": "Missing required amount",
+    "expected_status": 400,
+    "expected_log_delta": 0,
+    "signature_mode": "valid",
+    "body": "{\"id\":\"evt_local_08\",\"type\":\"checkout.session.completed\",\"created\":1796400000,\"data\":{\"object\":{\"id\":\"cs_test_08\",\"object\":\"checkout.session\",\"currency\":\"usd\",\"payment_status\":\"paid\"}}}"
+  },
+  {
+    "id": "09",
+    "description": "Logging service unavailable",
+    "expected_status": 502,
+    "expected_log_delta": 0,
+    "signature_mode": "valid",
+    "body": "{\"id\":\"evt_local_09\",\"type\":\"checkout.session.completed\",\"created\":1796400000,\"data\":{\"object\":{\"id\":\"cs_test_09\",\"object\":\"checkout.session\",\"amount_total\":4900,\"currency\":\"usd\",\"payment_status\":\"paid\"}}}"
+  }
+]
