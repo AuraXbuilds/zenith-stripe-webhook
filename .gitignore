@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+received.jsonl
+__pycache__/
+*.pyc
+.runtime/
