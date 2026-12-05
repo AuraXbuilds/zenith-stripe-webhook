@@ -1,19 +1,27 @@
 {
   "info": {
+    "_postman_id": "21be9ca8-2587-4083-b8d9-fbe1c29b9bea",
     "name": "Zenith Payment Logging",
     "description": "Direct local logger validation. Prepared collection; a Postman UI send/export remains pending. No secrets or customer data.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60743584",
+    "_collection_link": "https://go.postman.co/collection/60743584-21be9ca8-2587-4083-b8d9-fbe1c29b9bea?source=collection_link"
   },
-  "variable": [
-    {
-      "key": "logging_base_url",
-      "value": "http://127.0.0.1:9001",
-      "type": "string"
-    }
-  ],
   "item": [
     {
       "name": "Log a paid checkout",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Accepted payment\", () => { const body = pm.response.json(); pm.expect(body.accepted).to.eql(true); pm.expect(body.event_id).to.eql(\"evt_postman_001\"); });"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -43,19 +51,68 @@
           ]
         }
       },
-      "response": [],
-      "event": [
+      "response": [
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
-              "pm.test(\"Accepted payment\", () => { const body = pm.response.json(); pm.expect(body.accepted).to.eql(true); pm.expect(body.event_id).to.eql(\"evt_postman_001\"); });"
-            ]
-          }
+          "name": "Log a paid checkout",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event_id\": \"evt_postman_001\",\n  \"session_id\": \"cs_test_postman_001\",\n  \"amount_total\": 4900,\n  \"currency\": \"usd\",\n  \"payment_status\": \"paid\",\n  \"created\": 1796400000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{logging_base_url}}/internal/payments",
+              "host": [
+                "{{logging_base_url}}"
+              ],
+              "path": [
+                "internal",
+                "payments"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Server",
+              "value": "BaseHTTP Python/3.15.1"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 05 Dec 2026 14:41:34 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "49"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"accepted\": true,\n  \"event_id\": \"evt_postman_001\"\n}"
         }
       ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "logging_base_url",
+      "value": "http://127.0.0.1:9001"
     }
   ]
 }

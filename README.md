@@ -6,8 +6,8 @@ Secure, standard-library Python implementation for the supplied local Stripe-com
 
 - Nine focused security/unit tests passed on Python 3.15.1.
 - All nine supplied HTTP acceptance cases passed in the user-run loopback test suite. The saved TEST_RESULTS.json was inspected; HTTP statuses, log deltas and exact mapped payload matched expectations.
-- The Postman collection is prepared for import. An actual Postman send and export remain pending.
-- GitHub publication requires refreshed AuraXbuilds authentication. No remote repository has been created.
+- Postman Desktop returned HTTP 200 and accepted=true. The actual response is saved as an example in the exported v2.1 collection.
+- Published privately at https://github.com/AuraXbuilds/zenith-stripe-webhook. Grant the authorized reviewer access if repository access is required.
 
 ## Run the supplied nine cases
 
@@ -44,9 +44,7 @@ After the nine acceptance cases, restart a healthy logger with `python logging_s
 
 1. Import `Zenith_Payment_Logging.postman_collection.json`.
 2. Open `Log a paid checkout` and send it using the Desktop app/agent, which can reach localhost.
-3. Confirm HTTP 200, `accepted: true`, and both Tests passing.
-4. Save the actual response as an example and export the collection as v2.1, replacing the prepared collection.
-5. Record the actual status and time in `TECHNICAL_SUMMARY.md`.
+3. Confirm HTTP 200 and `accepted: true`. The exported collection includes the saved actual HTTP 200 response example.
 
 The collection POST is separate from the webhook suite and adds its own logger record.
 
@@ -62,11 +60,5 @@ The collection POST is separate from the webhook suite and adds its own logger r
 
 The source brief is confidential. Use a private repository unless the client authorizes a public one, and grant the authorized reviewer access. Never commit `.env` or `received.jsonl`.
 
-```powershell
-gh auth login -h github.com
-gh auth switch --user AuraXbuilds
-# From this folder after reviewing the commit:
-gh repo create AuraXbuilds/zenith-stripe-webhook --private --source . --remote origin --push
-```
+`REPOSITORY_LINK.txt` contains the published private repository URL. The submission package includes the complete source and an actual Postman export. Supply the Drive folder URL in SkillNexa. No SkillNexa platform submission or production deployment has been performed.
 
-Replace `REPOSITORY_LINK.txt` with the actual returned repository URL. Upload the finished deliverables to one Drive folder and grant the authorized reviewer Viewer access. Supply that folder URL in SkillNexa after completing the pending checks. No platform submission or production deployment has been performed.

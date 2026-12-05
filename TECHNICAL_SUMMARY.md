@@ -57,13 +57,17 @@ Execution time (UTC): 2026-12-05T14:27:41Z. Python 3.15.1. The runner also asser
 | 08 Missing required amount | 400 | 400 | 0 | 0 | PASS |
 | 09 Logging service unavailable | 502 | 502 | 0 | 0 | PASS |
 
-## Postman status
+## Postman validation
 
-The v2.1 collection is prepared with the supplied direct logger POST and two assertions (HTTP 200 and accepted payment identity). It has not been sent in the Postman application or exported after such a send. No response examples are fabricated. Required follow-up: start a healthy logger, import/send the collection, confirm HTTP 200 and accepted=true, save the response and export the actual collection.
+Postman Desktop 12.39.6 sent the supplied direct logger POST after the nine-case webhook suite. The observed response was HTTP 200 OK with `accepted: true` and `event_id: evt_postman_001`. The actual response was saved as an example and the collection was exported using Postman's Collection Format v2.1. The response Date header is `Sat, 05 Dec 2026 14:41:34 GMT` (20:11:34 IST). The local logger record was inspected and matched all six supplied fields. The two supplied test assertions are retained in the exported collection; the HTTP response and body were directly observed.
 
-## Limitations and completion requirements
+The exported collection's description retains the preparation-stage wording from before the test. The saved HTTP 200 response example and this verified execution record give the final status. The export bytes were preserved when renamed to the required deliverable filename.
 
-GitHub authentication was expired; AuraXbuilds was selected by the user, but no repository was published. Drive delivery and reviewer access have not been configured. The nine acceptance tests passed; Postman evidence remains required before submission.
+## Repository and delivery
+
+Code repository: https://github.com/AuraXbuilds/zenith-stripe-webhook (private). The repository includes handler, servers, sender, fixtures, contract, setup instructions and actual test evidence. Runtime payment logs and secrets are excluded. The final deliverables are packaged separately for client review. Private repository access must be granted to the authorized reviewer's GitHub account; no reviewer identity was supplied. The Drive package includes the complete source archive so the reviewer can inspect it from the submission folder.
+
+## Operational limitations
 
 As specified in the supplied contract, durable replay protection/idempotency is outside the local test scope. Duplicate valid deliveries can produce duplicate logger entries. Production use would require persistent deduplication, a durable delivery queue, retries and authenticated HTTPS logging behind a managed service. Signature age checking alone is not durable replay protection. Optional Stripe CLI testing was not performed.
 

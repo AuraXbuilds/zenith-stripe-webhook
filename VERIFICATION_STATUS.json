@@ -2,6 +2,10 @@
   "integration_status": "PASS",
   "supplied_cases_verified": 9,
   "unit_tests_passed": 9,
-  "postman_status": "prepared, application send/export pending",
-  "github_status": "not published; authentication could not be verified in restricted session"
+  "postman_status": "HTTP 200, accepted=true; actual response saved and v2.1 collection exported",
+  "postman_response_date_utc": "2026-12-05T14:41:34Z",
+  "github_url": "https://github.com/AuraXbuilds/zenith-stripe-webhook",
+  "repository_visibility": "private",
+  "reviewer_repository_access": "requires authorized reviewer username",
+  "platform_submission": "not performed"
 }
