@@ -1,3 +1,3 @@
 Completed secure raw-byte signature validation, paid-checkout filtering and six-field JSON forwarding. All nine supplied HTTP test cases passed; nine focused security/unit tests passed. Postman Desktop confirmed HTTP 200 with accepted=true; the exported collection includes the actual saved response.
-Repository: https://github.com/AuraXbuilds/zenith-stripe-webhook (private). Grant repository access to the authorized reviewer if required. The source archive in this folder also provides the complete implementation for review.
+Repository: https://github.com/AuraXbuilds/zenith-stripe-webhook (public). The reviewer can open the URL directly; no access invitation is required. The source archive in this folder also provides the complete implementation for review.
 No secrets or runtime transaction logs are included. Submit the Drive folder URL in SkillNexa after verifying reviewer access. No SkillNexa submission or production deployment has been performed.

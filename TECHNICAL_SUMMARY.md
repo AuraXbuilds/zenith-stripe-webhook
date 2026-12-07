@@ -63,7 +63,7 @@ Postman Desktop 12.39.6 sent the supplied direct logger POST after the nine-case
 
 ## Repository and delivery
 
-Code repository: https://github.com/AuraXbuilds/zenith-stripe-webhook (private). The repository includes handler, servers, sender, fixtures, contract, setup instructions and actual test evidence. Runtime payment logs and secrets are excluded. The final deliverables are packaged separately for client review. Private repository access must be granted to the authorized reviewer's GitHub account; no reviewer identity was supplied. The Drive package includes the complete source archive so the reviewer can inspect it from the submission folder.
+Code repository: https://github.com/AuraXbuilds/zenith-stripe-webhook (public). The repository includes handler, servers, sender, fixtures, contract, setup instructions and actual test evidence. Runtime payment logs and secrets are excluded. The final deliverables are packaged separately for client review. The Drive package includes the complete source archive so the reviewer can inspect it from the submission folder.
 
 ## Operational limitations
 
